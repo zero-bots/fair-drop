@@ -124,3 +124,17 @@ if (typeof document !== "undefined") {
     input.focus();
   });
 }
+
+// Theme switch, same as zerobots.network: a tap flips light/dark and is remembered in zb.theme.
+if (typeof document !== "undefined") {
+  const btn = document.getElementById?.("theme-toggle");
+  const show = () => { const on = document.documentElement?.dataset?.theme === "light"; btn?.classList?.toggle("on", on); btn?.setAttribute?.("aria-pressed", String(on)); };
+  show();
+  btn?.addEventListener?.("click", () => {
+    const n = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = n;
+    try { localStorage.setItem("zb.theme", n); } catch {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", n === "light" ? "#F6F7F9" : "#0B0E11"));
+    show();
+  });
+}
