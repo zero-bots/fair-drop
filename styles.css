@@ -251,3 +251,69 @@ html[data-theme=light] .claims { background: #fff; }
 /* Assistant avatar = the ZeroBots AI bot button; the partner node shows the ZeroBots mark */
 #agent-app .ns-anode .ns-aicon { font-size: 0; width: 24px; height: 24px; background: url(brand/ai-bot.svg) center/contain no-repeat; }
 #agent-app .ns-anode:nth-child(2) .ns-aicon { background: #0B0E11 url(brand/zerobots-mark_on-dark.svg) center/70% no-repeat; border-radius: 7px; }
+
+/* Flat layout (Kevin, 9/12): one level of card, no boxes inside boxes; dividers and whitespace instead */
+.steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 0; margin-top: 32px; }
+.steps li { display: flex; align-items: center; }
+.steps li + li::before { content: ""; width: 40px; height: 1px; background: var(--edge); margin: 0 16px; }
+.steps .step { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.steps .step .num { width: 28px; height: 28px; border-radius: 999px; font-size: 14px; margin: 0; }
+.steps .step h3 { margin: 0; font: 600 15px 'Space Grotesk', sans-serif; color: var(--ink); transition: color .15s; }
+.steps .step:hover h3, .steps .step:focus-visible h3 { color: var(--lime); }
+.steps .step p { display: none; }
+.pvc, html[data-theme=light] .pvc { border: 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+.pvc div { padding: 11px 0; }
+
+.panel.assistant { position: relative; }
+.assistant:has(.ns-llmbadge) #assistant-status { display: none; }
+#agent-app, html[data-theme=light] #agent-app { border: 0; background: transparent; padding: 0; margin: 0; border-radius: 0; }
+#agent-app .ns-header { position: absolute; top: 30px; right: 76px; border: 0; background: none; padding: 0; gap: 0; }
+#agent-app .ns-title, #agent-app .ns-breadcrumb, #agent-app .ns-devtoggle, #agent-app .ns-action-status { display: none !important; }
+#agent-app .ns-llmbadge { font-size: 0; padding: 0; border: 0; background: none; display: flex; align-items: center; gap: 7px; margin: 0; }
+#agent-app .ns-llmbadge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px #22c55e26; }
+#agent-app .ns-llmbadge::after { content: "AI connected"; font: 500 13px Inter, sans-serif; color: var(--mute); }
+#agent-app .ns-llmbadge.error::before { background: var(--coral); box-shadow: 0 0 0 3px #ff6b5a26; }
+#agent-app .ns-llmbadge.error::after { content: "Connect AI"; }
+#agent-app .ns-llmbadge.mock::after { content: "Demo model"; }
+/* AI settings: a gear in the panel corner; it opens in place under the chips */
+.connect, html[data-theme=light] .connect { margin: 0 0 14px; }
+.connect:has(.ns-settings:not([open])) { position: absolute; top: 20px; right: 22px; margin: 0; z-index: 2; }
+#agent-app .ns-settings > summary { font-size: 0; width: 38px; height: 38px; padding: 0; margin: 0; display: grid; place-items: center; list-style: none; cursor: pointer; }
+#agent-app .ns-settings > summary::-webkit-details-marker { display: none; }
+#agent-app .ns-settings > summary::before { content: "⚙"; font-size: 18px; line-height: 1; }
+#agent-app .ns-settings[open] > summary { position: absolute; top: 8px; right: 8px; }
+#agent-app .ns-settings[open] { position: relative; }
+
+#agent-app .assistant-panels { margin-top: 0; gap: 0; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: auto; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { min-height: 0; border: 0; border-radius: 0; overflow: visible; }
+#agent-app .ns-msgs { padding: 4px 2px 18px; min-height: 300px; max-height: min(60vh, 560px); }
+#agent-app .ns-inputbar { padding: 14px 0 0; border-top: 1px solid var(--line); }
+/* "Agents" as one quiet line under the input */
+#agent-app .ns-agents, html[data-theme=light] #agent-app .ns-agents { border: 0; background: none; padding: 12px 0 0; border-radius: 0; }
+#agent-app .ns-agents h3 { display: none; }
+#agent-app #ns-anodes { align-items: center; gap: 6px 12px; }
+#agent-app #ns-anodes::before { content: "Agents"; font: 500 12px 'JetBrains Mono', monospace; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+#agent-app .ns-anode, html[data-theme=light] #agent-app .ns-anode { flex: none; border: 0; background: none; padding: 0; gap: 6px; box-shadow: none; }
+#agent-app .ns-anode .ns-aicon { width: 18px !important; height: 18px !important; }
+#agent-app .ns-anode .ns-aname { font-size: 13px; font-weight: 500; color: var(--mute); }
+#agent-app .ns-anode.active .ns-aname { color: var(--lime); }
+#agent-app .ns-anode .ns-arole, #agent-app .ns-anode .ns-aaddr, #agent-app .ns-anode .ns-adot { display: none; }
+@media (max-width: 640px) {
+  .steps { flex-direction: column; align-items: flex-start; width: fit-content; margin-inline: auto; gap: 12px; }
+  .steps li + li::before { display: none; }
+  #agent-app { padding: 0; margin: 0; }
+  #agent-app .ns-header { position: static; margin: 10px 0 4px; }
+  .ask-head { padding-right: 44px; }
+  .connect:has(.ns-settings:not([open])) { top: 16px; right: 14px; }
+  #agent-app .ns-msgs { min-height: 260px; max-height: 64vh; }
+}
+/* Claims: plain numbers in one row and a flat list */
+.payout-box { gap: 28px; display: flex; padding: 4px 0 16px; border-bottom: 1px solid var(--line); }
+.payout-box > div, html[data-theme=light] .payout-box > div { border: 0; background: none; padding: 0; }
+.payout-box strong { font-size: 34px; }
+.claims, html[data-theme=light] .claims { border: 0; border-radius: 0; background: none; margin-top: 4px; }
+.claim { padding: 12px 8px; }
+#agent-app.ns-composed-app { position: static; } /* the badge and gear sit in the panel corner */
+#agent-app .ns-chat, #agent-app .ns-msgs, #agent-app [data-ns-slot] { background: transparent !important; }
+#agent-app .ns-settings-body button:not(.ghost) { background: #C6FF3D; color: #000; border: 0; border-radius: 999px; font-weight: 700; }
