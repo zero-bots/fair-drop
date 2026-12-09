@@ -138,3 +138,10 @@ if (typeof document !== "undefined") {
     show();
   });
 }
+
+// Empty state: the suggestion chips sit inside the chat, under the greeting; CSS hides them after the first question.
+if (typeof MutationObserver !== "undefined") {
+  const chips = document.getElementById("chips");
+  const place = () => { const bar = document.querySelector("#agent-app .ns-inputbar"); if (!chips || !bar) return false; bar.before(chips); return true; };
+  if (chips && !place()) { const mo = new MutationObserver(() => { if (place()) mo.disconnect(); }); mo.observe(document.getElementById("agent-app"), { childList: true, subtree: true }); }
+}

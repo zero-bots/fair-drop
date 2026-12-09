@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="assistant.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=4">
     <script type="module" src="claims.js"></script>
     <script type="module" src="site.js"></script>
   </head>
@@ -38,41 +38,36 @@
         <h1>Pay people, <span class="l">not bot farms</span>.</h1>
         <p class="sub">Fair Drop's assistant asks ZeroBots, another agent website, who is a real person. Then it marks the list.</p>
         <ol class="steps" aria-label="How it works">
-          <li><button type="button" class="step" data-open-settings><span class="num">1</span><h3>Connect your AI</h3><p>Your key stays in this browser.</p></button></li>
-          <li><a class="step" href="#assistant"><span class="num">2</span><h3>Ask ZeroBots</h3><p>Allow the card. Only addresses are sent.</p></a></li>
-          <li><a class="step" href="#claims"><span class="num">3</span><h3>See who gets paid</h3><p>The list updates by itself.</p></a></li>
+          <li><button type="button" class="step" data-open-settings><span class="num">1</span>Connect your AI</button></li>
+          <li><a class="step" href="#assistant"><span class="num">2</span>Ask ZeroBots</a></li>
+          <li><a class="step" href="#claims"><span class="num">3</span>See who gets paid</a></li>
         </ol>
       </section>
 
-      <div class="grid">
-        <section id="claims" class="bx panel" aria-labelledby="claims-heading">
+      <div class="grid sec">
+        <section id="claims" class="bx" aria-labelledby="claims-heading">
           <div class="panel-head">
             <h2 id="claims-heading">Season 1 claims</h2>
             <button id="reset" type="button" class="btn ghost sm">Reset</button>
           </div>
-          <div class="payout-box" aria-live="polite">
-            <div><span class="label">Would pay</span><strong id="pay-count">0 of 4</strong><span class="label">wallets</span></div>
-            <div><span class="label">Total</span><strong id="pay-total">0 DROP</strong><span class="label">demo tokens</span></div>
+          <div class="stats" aria-live="polite">
+            <div><span class="label">Would pay</span><strong id="pay-count">0 of 4</strong></div>
+            <div><span class="label">Total, demo</span><strong id="pay-total">0 DROP</strong></div>
           </div>
           <p id="payout" class="sr-only"></p>
           <ul id="claims-body" class="claims"></ul>
           <p class="rule">Only wallets marked Verified human are paid. Demo: nothing is sent.</p>
         </section>
 
-        <section id="assistant" class="bx panel assistant" aria-labelledby="assistant-heading">
+        <section id="assistant" class="bx assistant" aria-labelledby="assistant-heading">
           <div class="ask-head">
             <h2 id="assistant-heading">Ask Fair Drop</h2>
-            <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-          </div>
-          <div class="chips" aria-label="Try one">
-            <button type="button" data-prompt="Ask ZeroBots which wallets on the claim list are verified humans, and mark each one on the page.">Check the list with ZeroBots</button>
-            <button type="button" data-prompt="Which wallets are on the claim list, and what would be paid now?">What would be paid?</button>
-            <button type="button" data-prompt="Is 0x7C31435E13391D793452a5F2ddeaFCf01aE885b6 a real person?">Is one wallet real?</button>
+            <p id="assistant-status" role="status">Connecting the assistant… </p>
           </div>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="connect">
-              <p class="connect-title">Pick a provider, paste its API key, then <b>Save and start</b>.</p>
+              <p class="connect-title">Connect an AI to chat: pick a provider, paste its API key, then <b>Save and start</b>.</p>
               <div data-ns-slot="settings"></div>
             </div>
             <div class="assistant-panels">
@@ -80,7 +75,12 @@
               <div data-ns-slot="agents"></div>
             </div>
           </div>
-          <p class="note">Your messages and this page's data go to the AI provider you pick. A card shows what will be asked before ZeroBots is contacted. Your key is never sent to Fair Drop or ZeroBots.</p>
+          <div class="chips" id="chips" aria-label="Try one">
+            <button type="button" data-prompt="Ask ZeroBots which wallets on the claim list are verified humans, and mark each one on the page.">Check the list with ZeroBots</button>
+            <button type="button" data-prompt="Which wallets are on the claim list, and what would be paid now?">What would be paid?</button>
+            <button type="button" data-prompt="Is 0x7C31435E13391D793452a5F2ddeaFCf01aE885b6 a real person?">Is one wallet real?</button>
+          </div>
+          <p class="note">Your key stays in this browser. You approve each question to ZeroBots; only addresses are sent.</p>
         </section>
       </div>
     </main>
