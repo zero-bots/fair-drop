@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fair Drop: an airdrop that asks ZeroBots who is human</title>
+    <meta name="description" content="Demo open agentic website: an airdrop claim list whose assistant asks the ZeroBots agent network, on another origin, which wallets are verified humans.">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="claims.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <strong class="brand">Fair Drop</strong>
+      <span class="demo">Demo site · no real tokens</span>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Pay people, not bot farms.</h1>
+        <p>Fair Drop is a demo airdrop on its own website. Its assistant does not judge wallets itself: it asks <a href="https://zerobots.network/agentic">ZeroBots</a>, a different agentic website, whose agent network runs right here in your browser after you approve it. Then it marks the claim list below.</p>
+      </section>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="claims-heading">
+          <h2 id="claims-heading">Season 1 claim list</h2>
+          <p class="muted">Rule: only wallets marked <b>Verified human</b> are paid.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Wallet</th><th scope="col">Claim</th><th scope="col">Review</th></tr></thead>
+              <tbody id="claims-body"></tbody>
+            </table>
+          </div>
+          <p id="payout" class="payout" role="status"></p>
+          <button id="reset" type="button" class="ghost">Reset review</button>
+        </section>
+
+        <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask Fair Drop</h2>
+          <p>Try: "Ask ZeroBots which wallets on the claim list are verified humans, and mark each one."</p>
+          <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Before ZeroBots is contacted, a card shows you exactly what will be asked. Your key is never sent to Fair Drop or ZeroBots.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="muted">
+      <p>Demo by ZeroBots for the Open Agentic Web Challenge. Agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="https://github.com/zero-bots/fair-drop">source (MIT)</a> · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+/* Fair Drop: a plain light page, so it looks like a different site from ZeroBots. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #111827; font: 16px/1.55 system-ui, sans-serif; }
+a { color: #1d4ed8; }
+.top, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.top { display: flex; align-items: center; gap: 12px; padding-top: 18px; }
+.brand { font-size: 22px; letter-spacing: -.02em; }
+.demo { font-size: 13px; background: #fef3c7; color: #78350f; border-radius: 999px; padding: 2px 10px; }
+.hero { padding: 28px 0 18px; max-width: 760px; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
+h2 { margin: 0 0 6px; font-size: 21px; }
+.muted { color: #4b5563; }
+.grid { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; }
+.assistant.card { margin-top: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+td code { font-size: 12px; overflow-wrap: anywhere; }
+td small { display: block; color: #4b5563; margin-top: 4px; }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; background: #e5e7eb; color: #374151; }
+.pill.verified_human { background: #dcfce7; color: #14532d; }
+.pill.not_verified { background: #fee2e2; color: #7f1d1d; }
+.payout { font-weight: 600; margin: 14px 0; }
+.ghost { background: transparent; border: 1px solid #9ca3af; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+#agent-app { --ns-primary: #1d4ed8; --ns-accent: #1d4ed8; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 620px; }
+footer { padding-top: 16px; padding-bottom: 36px; font-size: 14px; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 70vh; }
+}

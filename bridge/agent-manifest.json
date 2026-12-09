@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "fair_drop"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

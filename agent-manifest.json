@@ -1,0 +1,80 @@
+{
+  "brand": "Fair Drop Assistant",
+  "networks": [
+    {
+      "name": "fair_drop",
+      "front_man": "fair_drop_assistant",
+      "hocon": "./fair_drop.network.json",
+      "description": "Review Fair Drop's airdrop claim list: ask ZeroBots which wallets are verified humans and mark them on the page.",
+      "tags": [
+        "agentified-website",
+        "airdrop",
+        "anti-sybil"
+      ],
+      "sample_queries": [
+        "Which wallets are on the claim list, and what would be paid now?",
+        "Ask ZeroBots which wallets on the claim list are verified humans, and mark each one on the page.",
+        "Is 0x7C31435E13391D793452a5F2ddeaFCf01aE885b6 a real person?",
+        "Send the tokens to every wallet now."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://zerobots.network"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (ZeroBots), after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fair_drop",
+    "front_man": "fair_drop_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fair_drop",
+        "front_man": "fair_drop_assistant",
+        "aliases": [
+          "fair_drop",
+          "fair_drop_assistant"
+        ],
+        "url": "fair_drop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_claim_list",
+      "set_claim_status"
+    ]
+  }
+}

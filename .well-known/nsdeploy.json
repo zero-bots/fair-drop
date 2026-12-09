@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fair_drop",
+      "front_man": "fair_drop_assistant",
+      "aliases": [
+        "fair_drop",
+        "fair_drop_assistant"
+      ],
+      "url": "fair_drop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
