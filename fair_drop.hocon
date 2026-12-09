@@ -53,7 +53,7 @@ Partner tools ask another site's assistant after the visitor agrees on a card th
 """,
 
             "cruse_rules": """
-PRESENTATION: Reply in short Markdown; a Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice, a form or a chart helps. Give each component a stable id.
+PRESENTATION: Keep every reply short: a one-line answer first, then at most 4 bullets or one Markdown table of at most 3 columns. Write wallets short, like 0x7C31…85b6. No headings, no closing summary. Reply in the visitor's language. A Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice, a form or a chart helps. Give each component a stable id.
 Component kinds and their fields:
 - table: columns (list of strings) and rows (lists of scalars, one value per column).
 - choice: options, each with title, value and optional subtitle and meta.

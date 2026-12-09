@@ -66,37 +66,35 @@ class Page {
     return { ok: true, version: this.version };
   }
 
-  /** Draw the table and the payout line. Text only, no innerHTML. */
+  /** Draw the claim list and the payout summary. Text only, no innerHTML. */
   render() {
     if (typeof document === "undefined") {
       return;
     }
-    const body = document.getElementById("claims-body");
-    if (!body) {
+    const list = document.getElementById("claims-body");
+    if (!list) {
       return;
     }
-    body.replaceChildren();
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+    list.replaceChildren();
     for (const row of this.rows) {
-      const tr = document.createElement("tr");
-      const wallet = document.createElement("td");
-      const code = document.createElement("code");
-      code.textContent = row.wallet;
-      wallet.append(code);
-      const amount = document.createElement("td");
-      amount.textContent = `${row.amount} DROP`;
-      const status = document.createElement("td");
-      const pill = document.createElement("span");
-      pill.className = `pill ${row.status}`;
-      pill.textContent = LABELS[row.status];
-      status.append(pill);
-      if (row.reason) {
-        const why = document.createElement("small");
-        why.textContent = row.reason;
-        status.append(why);
-      }
-      tr.append(wallet, amount, status);
-      body.append(tr);
+      const li = el("li", `claim ${row.status}`);
+      const top = el("div", "claim-top");
+      const code = el("code", "", `${row.wallet.slice(0, 6)}…${row.wallet.slice(-4)}`);
+      code.title = row.wallet;
+      top.append(code, el("span", "amount", `${row.amount} DROP`), el("span", `pill ${row.status}`, LABELS[row.status]));
+      li.append(top);
+      if (row.reason) li.append(el("small", "why", row.reason));
+      list.append(li);
     }
+    const verified = this.rows.filter((r) => r.status === "verified_human");
+    document.getElementById("pay-count").textContent = `${verified.length} of ${this.rows.length}`;
+    document.getElementById("pay-total").textContent = `${verified.reduce((s, r) => s + r.amount, 0)} DROP`;
     document.getElementById("payout").textContent = `Would pay: ${this.getState().wouldPay}.`;
   }
 }
@@ -107,5 +105,22 @@ export class App {
 
 if (typeof document !== "undefined") {
   App.page.render();
-  document.getElementById("reset")?.addEventListener("click", () => App.page.reset());
+  // "Reset review", "Connect your AI" (opens the runtime's settings) and the sample prompts (fill the chat box).
+  document.addEventListener?.("click", (e) => {
+    const t = e.target.closest?.("#reset, [data-open-settings], [data-prompt]");
+    if (!t) return;
+    if (t.id === "reset") return App.page.reset();
+    if (t.matches("[data-open-settings]")) {
+      const box = document.querySelector("#agent-app .ns-settings");
+      if (box) box.open = true;
+      (box || document.getElementById("assistant")).scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("ns-key")?.focus({ preventScroll: true });
+      return;
+    }
+    const input = document.getElementById("ns-input");
+    if (!input) return;
+    input.value = t.dataset.prompt;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  });
 }
