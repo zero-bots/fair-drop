@@ -225,3 +225,4 @@ html[data-theme=light] .lift:hover { border-color: #e5eadf; }
 /* Free ZeroBots AI is the default; the gear stays for an own key */
 #agent-app .ns-llmbadge::after { content: "AI Connected"; }
 #agent-app .ns-llmbadge.error::after { content: "AI busy"; }
+.connect:not(:has(.ns-settings)) { display: none; } /* before the runtime draws the gear */
