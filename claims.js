@@ -145,3 +145,10 @@ if (typeof MutationObserver !== "undefined") {
   const place = () => { const bar = document.querySelector("#agent-app .ns-inputbar"); if (!chips || !bar) return false; bar.before(chips); return true; };
   if (chips && !place()) { const mo = new MutationObserver(() => { if (place()) mo.disconnect(); }); mo.observe(document.getElementById("agent-app"), { childList: true, subtree: true }); }
 }
+
+// Scroll reveal, as on the main site: each .sr section sharpens in once when it enters the view.
+if (typeof IntersectionObserver !== "undefined" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.documentElement.classList.add("sr-on");
+  document.querySelectorAll(".sr").forEach((e) => io.observe(e));
+}

@@ -201,3 +201,23 @@ html[data-theme=light] .demo-pill { color: #8a5a00; border-color: #e7c27a; backg
   .stats strong { font-size: 30px; }
 }
 #agent-app #ns-newchat { font-size: 14px; font-weight: 600; }
+
+/* Motion, as on the main site (components/Reveal.js + globals.css): hero entrance with a stagger (.ld, --d),
+   blur-to-sharp reveal when a section scrolls in (.sr, needs html.sr-on from the page script), card lift, button press. */
+@keyframes zbIn { from { opacity: 0; filter: blur(12px); transform: translateY(40px) scale(.97); } }
+.ld { animation: zbIn .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+html.sr-on .sr { opacity: 0; filter: blur(10px); transform: translateY(32px) scale(.98); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), filter .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+html.sr-on .sr.in { opacity: 1; filter: none; transform: none; }
+.lift { transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
+.lift:hover { transform: translateY(-5px); border-color: #2e3a1f; box-shadow: 0 20px 40px -20px #c6ff3d40; }
+html[data-theme=light] .lift:hover { border-color: #e5eadf; }
+.btn:active, .chips button:active, #agent-app #ns-send:active { transform: scale(.97); }
+#agent-app #ns-send { transition: transform .15s, box-shadow .15s; }
+#agent-app #ns-send:hover { box-shadow: 0 10px 30px #c6ff3d33; }
+.chips button:hover { transform: translateY(-1px); }
+.chips button { transition: border-color .15s, color .15s, transform .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .ld { animation: none; }
+  html.sr-on .sr { opacity: 1; filter: none; transform: none; transition: none; }
+  .lift, .lift:hover, .btn:active, .chips button:hover { transform: none; transition: none; }
+}
