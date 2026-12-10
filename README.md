@@ -9,7 +9,7 @@ the ZeroBots network runs in the visitor's browser, on the visitor's own model a
 public BNB Chain data through ZeroBots' action bridge (HumanScore and bot-gate simulation). Fair Drop's
 assistant then marks each wallet on the page.
 
-Live: https://zero-bots.github.io/fair-drop/
+Live: https://fairdrop.zerobots.network/
 
 ## Files
 
