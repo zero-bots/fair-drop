@@ -6,13 +6,14 @@
     <title>Fair Drop: an airdrop that asks ZeroBots who is human</title>
     <meta name="description" content="Demo open agentic website: an airdrop claim list whose assistant asks the ZeroBots agent network, on another origin, which wallets are verified humans.">
     <meta name="theme-color" content="#0B0E11">
+    <script>try{if(!localStorage.getItem("zb.keyreset1")){localStorage.removeItem("nsweb-byok-profiles-v1");["nsweb-byok-tab-key","nsweb-byok-key","nsweb-byok-router","nsweb-byok-model"].forEach(function(k){sessionStorage.removeItem(k)});localStorage.setItem("zb.keyreset1","1")}}catch(e){}</script>
     <script>try{var t=localStorage.getItem("zb.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="light"?"#F6F7F9":"#0B0E11")}catch(e){}</script>
     <link rel="icon" href="https://zerobots.network/icon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="assistant.css?v=4">
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
     <script type="module" src="claims.js"></script>
     <script type="module" src="site.js"></script>
   </head>
@@ -38,8 +39,8 @@
         <h1 class="ld" style="--d:.15s">Pay people, <span class="l">not bot farms</span>.</h1>
         <p class="sub ld" style="--d:.3s">Fair Drop's assistant asks ZeroBots, another agent website, who is a real person. Then it marks the list.</p>
         <ol class="steps ld" style="--d:.42s" aria-label="How it works">
-          <li><button type="button" class="step" data-open-settings><span class="num">1</span>Connect your AI</button></li>
-          <li><a class="step" href="#assistant"><span class="num">2</span>Ask ZeroBots</a></li>
+          <li><a class="step" href="#assistant"><span class="num">1</span>Ask ZeroBots</a></li>
+          <li><a class="step" href="#assistant"><span class="num">2</span>Allow the check</a></li>
           <li><a class="step" href="#claims"><span class="num">3</span>See who gets paid</a></li>
         </ol>
       </section>
@@ -67,7 +68,7 @@
           <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="connect">
-              <p class="connect-title">Connect an AI to chat: pick a provider, paste its API key, then <b>Save and start</b>.</p>
+              <p class="connect-title"><b>Optional. ZeroBots AI is already on for free.</b> To use your own AI instead, pick a provider, paste its API key, then <b>Save and start</b>.</p>
               <div data-ns-slot="settings"></div>
             </div>
             <div class="assistant-panels">
@@ -80,7 +81,7 @@
             <button type="button" data-prompt="Which wallets are on the claim list, and what would be paid now?">What would be paid?</button>
             <button type="button" data-prompt="Is 0x7C31435E13391D793452a5F2ddeaFCf01aE885b6 a real person?">Is one wallet real?</button>
           </div>
-          <p class="note">Your key stays in this browser. You approve each question to ZeroBots; only addresses are sent.</p>
+          <p class="note">Free AI by ZeroBots, no key needed. You approve each question to ZeroBots; only addresses are sent.</p>
         </section>
       </div>
     </main>

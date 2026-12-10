@@ -221,3 +221,7 @@ html[data-theme=light] .lift:hover { border-color: #e5eadf; }
   html.sr-on .sr { opacity: 1; filter: none; transform: none; transition: none; }
   .lift, .lift:hover, .btn:active, .chips button:hover { transform: none; transition: none; }
 }
+
+/* Free ZeroBots AI is the default; the gear stays for an own key */
+#agent-app .ns-llmbadge::after { content: "AI Connected"; }
+#agent-app .ns-llmbadge.error::after { content: "AI busy"; }
