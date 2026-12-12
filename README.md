@@ -2,6 +2,8 @@
 
 A demo **open agentic website** (Open Agentic Web MVP spec 0.3) that shows two agent sites working together.
 
+![Fair Drop site](.github/screenshot.png)
+
 Fair Drop is an airdrop claim list. Its assistant does not judge wallets itself: it calls the
 [ZeroBots](https://zerobots.network/agentic) agent network, published on another origin, as a partner
 (`"tools": ["https://zerobots.network/agentic/zerobots"]`). After the visitor approves a consent card,
